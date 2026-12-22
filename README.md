@@ -46,7 +46,12 @@
     ├── sandbox_dev57_gru_full_report.md
     ├── phase2_logitadj_zeroshot_eval_summary.json
     ├── phase2_logitadj_guided_rl_eval_log.jsonl
-    └── phase2_logitadj_guided_rl_eval_tasks_e1.json
+    ├── phase2_logitadj_guided_rl_eval_tasks_e1.json
+    ├── unified_e2e_warmstart_init_eval_summary.json
+    ├── unified_e2e_warmstart_clean_config.json
+    ├── unified_e2e_warmstart_clean_eval_log.jsonl
+    ├── unified_e2e_warmstart_clean_eval_tasks_e1.json
+    └── unified_e2e_warmstart_clean_report.md
 ```
 
 ---
@@ -62,7 +67,7 @@
 | **第 1 代**：Phase 1 `GRU (full, CE)` | 36.8% (`21/57`) | 21.1% (`4/19`) | 70.8% (`206/291`) | 离线 H@8 = 93.71%（[summary](results/phase1_official_train90_dev57_summary.md)），[sandbox_dev57_gru_full_report.md](results/sandbox_dev57_gru_full_report.md) |
 | **第 1 代（长尾改进）**：Phase 1 `GRU (LogitAdj τ=0.5)` 零样本 | 54.4% (`31/57`) | 5.3% (`1/19`) | 79.7% (`232/291`) | 缓解 451 路交叉熵长尾反压（[longtail](results/phase1_longtail_ablation_summary.json)，[zeroshot](results/phase2_logitadj_zeroshot_eval_summary.json)） |
 | **第 3 代**：Phase 2 `Multi-Slot Guided RL` (`phase2_logitadj_guided_rl` Ep1) | **75.4%** (`43/57`) | **42.1%** (`8/19`) | **92.1%** (`268/291`) | 4 锚点保护 + 4 槽位因果 RL（[eval_log](results/phase2_logitadj_guided_rl_eval_log.jsonl)，[eval_tasks_e1](results/phase2_logitadj_guided_rl_eval_tasks_e1.json)） |
-| **第 4 代**：Unified E2E（`ColdE2E` / `WarmE2E`） | 待统一复跑 | 待统一复跑 | - | 代码与离线单测已通过（[verify_unified_e2e_local.py](appworld_v2/scripts/verify_unified_e2e_local.py)），实盘评测待统一复跑 |
+| **第 4 代**：Unified E2E `WarmE2E` (`unified_e2e_warmstart_clean` Ep1) | **78.95%** (`45/57`) | **68.42%** (`13/19`) | **89.00%** (`259/291`) | 冻结 `api_proj`/`logit_scale` + 451-way KL + 局部 KL 锚点修复（[report](results/unified_e2e_warmstart_clean_report.md)，[eval_tasks_e1](results/unified_e2e_warmstart_clean_eval_tasks_e1.json)） |
 
 ---
 

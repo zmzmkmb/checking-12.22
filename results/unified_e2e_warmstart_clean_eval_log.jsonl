@@ -1,0 +1,1 @@
+{"epoch": 1, "dev_metrics": {"num_tasks": 57, "TGC": 0.78947368, "TGC_count": "45/57", "SGC": 0.684210526, "SGC_count": "13/19", "mean_block_tool_coverage": 0.6980296384901649, "mean_block_first_api_hit": 0.7013126249968357}, "mean_train_loss": 0.7401957338054975, "train_tgc": 0.5333333333333333}

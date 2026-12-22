@@ -1,0 +1,112 @@
+{
+  "baseline_ce": {
+    "all_h1": 0.6309169149288315,
+    "all_h8": 0.9371069182389937,
+    "all_h32": 0.9794769943727243,
+    "step0_h8": 1.0,
+    "novel_h8": 0.6618357487922706,
+    "novel_h32": 0.8792270531400966,
+    "task_all8": 15,
+    "task_all32": 35,
+    "dead_rescued": 0,
+    "dead_rescued_ids": [],
+    "sem_alpha": 0.0,
+    "best_epoch": 5,
+    "seconds": 159.2
+  },
+  "unseen_mask": {
+    "all_h1": 0.5988083416087389,
+    "all_h8": 0.812975835815955,
+    "all_h32": 0.9351208209202251,
+    "step0_h8": 0.9473684210526315,
+    "novel_h8": 0.6135265700483091,
+    "novel_h32": 0.8115942028985508,
+    "task_all8": 12,
+    "task_all32": 24,
+    "dead_rescued": 1,
+    "dead_rescued_ids": [
+      "37a8675_2"
+    ],
+    "sem_alpha": 0.0,
+    "best_epoch": 10,
+    "seconds": 164.2
+  },
+  "logit_adj_0.5": {
+    "all_h1": 0.6004634227077127,
+    "all_h8": 0.9341277722608408,
+    "all_h32": 0.9804700430321086,
+    "step0_h8": 1.0,
+    "novel_h8": 0.6811594202898551,
+    "novel_h32": 0.9082125603864735,
+    "task_all8": 14,
+    "task_all32": 39,
+    "dead_rescued": 4,
+    "dead_rescued_ids": [
+      "d4e9306_3",
+      "3ab5b8b_3",
+      "b119b1f_3",
+      "37a8675_2"
+    ],
+    "sem_alpha": 0.0,
+    "best_epoch": 6,
+    "seconds": 163.1
+  },
+  "logit_adj_1.0": {
+    "all_h1": 0.564051638530288,
+    "all_h8": 0.8672624958622972,
+    "all_h32": 0.94240317775571,
+    "step0_h8": 1.0,
+    "novel_h8": 0.7053140096618358,
+    "novel_h32": 0.8164251207729468,
+    "task_all8": 18,
+    "task_all32": 27,
+    "dead_rescued": 2,
+    "dead_rescued_ids": [
+      "396c5a2_2",
+      "37a8675_2"
+    ],
+    "sem_alpha": 0.0,
+    "best_epoch": 12,
+    "seconds": 163.6
+  },
+  "unseen_mask_novel3x": {
+    "all_h1": 0.5332671300893744,
+    "all_h8": 0.8351539225422046,
+    "all_h32": 0.9586229725256538,
+    "step0_h8": 0.9473684210526315,
+    "novel_h8": 0.6183574879227053,
+    "novel_h32": 0.8599033816425121,
+    "task_all8": 12,
+    "task_all32": 33,
+    "dead_rescued": 4,
+    "dead_rescued_ids": [
+      "396c5a2_2",
+      "396c5a2_3",
+      "3ab5b8b_3",
+      "37a8675_2"
+    ],
+    "sem_alpha": 0.0,
+    "best_epoch": 4,
+    "seconds": 163.5
+  },
+  "unseen_mask_sem_res": {
+    "all_h1": 0.48824892419728566,
+    "all_h8": 0.814299900695134,
+    "all_h32": 0.9053293611386958,
+    "step0_h8": 0.9473684210526315,
+    "novel_h8": 0.6038647342995169,
+    "novel_h32": 0.8695652173913043,
+    "task_all8": 12,
+    "task_all32": 35,
+    "dead_rescued": 4,
+    "dead_rescued_ids": [
+      "3ab5b8b_1",
+      "3ab5b8b_3",
+      "b119b1f_3",
+      "37a8675_2"
+    ],
+    "sem_alpha": 2.131892442703247,
+    "best_epoch": 6,
+    "seconds": 164.9
+  }
+}

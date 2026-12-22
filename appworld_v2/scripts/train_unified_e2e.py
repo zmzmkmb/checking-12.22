@@ -353,10 +353,14 @@ def compute_unified_batch_loss(
         state = model.encode_state(task_vec_t, h_api, h_ret, hist_lens)
         s_sem, all_api_h = model.score_all_apis(state, api_vecs)
 
-        # 451-way KL 对齐冻结的 Phase 1 参考底座，防止协同漂移
+        # 451-way KL 与候选池局部 KL 均锚定冻结参考模型，防止 Warm-Start 残差被拉回零点
         with torch.no_grad():
             ref_state = ref_model.encode_state(task_vec_t, h_api, h_ret, hist_lens)
-            ref_s_sem, _ = ref_model.score_all_apis(ref_state, api_vecs)
+            ref_s_sem, ref_all_api_h = ref_model.score_all_apis(ref_state, api_vecs)
+            ref_cand_s_sem = ref_s_sem[:, cand_idxs]
+            ref_final_logits, _ = ref_model.score_candidates(
+                ref_state, ref_all_api_h, api_vecs, cand_idxs, ref_cand_s_sem, feats_t, seen_t
+            )
         kl451_step = F.kl_div(
             F.log_softmax(s_sem, dim=-1),
             F.softmax(ref_s_sem, dim=-1),
@@ -366,21 +370,21 @@ def compute_unified_batch_loss(
 
         # 候选池 [C] 语义打分 + 在线残差头
         cand_s_sem = s_sem[:, cand_idxs]  # [1, C]
-        final_logits, base_logits = model.score_candidates(
+        final_logits, _ = model.score_candidates(
             state, all_api_h, api_vecs, cand_idxs, cand_s_sem, feats_t, seen_t
         )
 
         logits_1d = final_logits.squeeze(0)
-        base_1d = base_logits.squeeze(0).detach()
+        ref_logits_1d = ref_final_logits.squeeze(0).detach()
 
         # Plackett-Luce 无放回轨迹似然与局部 KL
         valid_mask = torch.ones(logits_1d.size(0), dtype=torch.bool, device=device)
         for chosen_i, r_slot in zip(dec["chosen_local_indices"], dec["slot_rewards"]):
             masked_logits = logits_1d.masked_fill(~valid_mask, -1e9)
-            masked_base = base_1d.masked_fill(~valid_mask, -1e9)
+            masked_ref = ref_logits_1d.masked_fill(~valid_mask, -1e9)
 
             log_p = F.log_softmax(masked_logits, dim=-1)
-            log_q = F.log_softmax(masked_base, dim=-1)
+            log_q = F.log_softmax(masked_ref, dim=-1)
             p = torch.exp(log_p)
 
             adv = (float(r_slot) - r_mean) / (r_std + 1e-6) if r_std >= 1e-6 else 0.0
